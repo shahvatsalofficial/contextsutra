@@ -19,7 +19,7 @@ The suite uses Node's built-in test runner (`npm test`). It has two files: `test
 | Reports | Hostile heading escaped in HTML; `javascript:` links dropped |
 | CLI | Exit codes, clear errors for missing or malformed arguments, install without overwrite, doctor drift |
 
-Two POSIX-only symlink tests are skipped on Windows. They run on Linux and macOS in CI.
+Two POSIX-only symlink tests are skipped on Windows. They run on Linux in CI.
 
 ## Where the proof lives
 
@@ -47,7 +47,8 @@ npm run evidence
 - Live IDE behaviour: whether Claude Code, Cursor, Codex, Gemini CLI or Copilot loads the skills.
 - Real-world repositories at scale. Only small synthetic fixtures are used; no performance numbers are claimed.
 - Detection quality for secret formats outside the pattern list.
-- Local runs on Linux and macOS. Those come from public CI.
+- macOS. It is not part of CI.
+- Local runs on Linux. Those results come from public CI.
 
 ## No fabricated numbers
 

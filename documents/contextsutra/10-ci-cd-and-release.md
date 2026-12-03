@@ -13,7 +13,7 @@ flowchart LR
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on every push and pull request across Ubuntu and Windows with Node 20, 22 and 24, and macOS with Node 24 (7 jobs; macOS runs Node 24 only). Each job runs:
+`.github/workflows/ci.yml` runs on every push and pull request across Ubuntu and Windows with Node 20, 22 and 24 (6 jobs). macOS is not tested. Each job runs:
 
 1. `npm test`
 2. `npm run demo`
@@ -21,7 +21,20 @@ flowchart LR
 4. `contextsutra audit --out artifacts/audit`
 5. `node scripts/build-docs.mjs --check`, which fails when the committed HTML documentation is out of date.
 
-On Node 24 the audit and demo artifacts are uploaded. Permissions are read-only. Actions are pinned by major version.
+On Node 24 the audit and demo artifacts are uploaded. Permissions are read-only. Actions are pinned to commit SHAs.
+
+## Security and quality automation
+
+| Workflow | When | What it blocks or reports |
+|---|---|---|
+| CI | push to main, pull request | Tests, demo, self-audit, docs and link check on Windows and Linux |
+| Quality | push, pull request, weekly | Coverage below the gate, syntax errors, stale docs, a packed package that fails after install |
+| Security | push, pull request, weekly | Committed secrets (gitleaks), risky new dependencies, any npm dependency |
+| CodeQL | push, pull request, weekly | Code scanning alerts for JavaScript and for the workflows |
+| OpenSSF Scorecard | push to main, weekly | Repository security posture, shown in code scanning |
+| Workflow lint | workflow changes, pull request | actionlint and zizmor findings |
+
+Dependabot proposes weekly updates for the pinned Actions. These tools lower risk; none of them proves the code is secure.
 
 ## Release checklist
 

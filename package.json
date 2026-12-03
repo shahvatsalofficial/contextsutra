@@ -18,6 +18,9 @@
     "audit": "node packages/cli/index.mjs audit --out artifacts/audit",
     "doctor": "node packages/cli/index.mjs doctor --root .",
     "docs": "node scripts/build-docs.mjs",
-    "evidence": "node scripts/build-evidence.mjs"
+    "evidence": "node scripts/build-evidence.mjs",
+    "coverage": "node --test --experimental-test-coverage \"--test-coverage-include=packages/**\" --test-coverage-lines=95 --test-coverage-branches=75 --test-coverage-functions=85",
+    "check:docs": "node scripts/build-docs.mjs --check && node scripts/build-site.mjs",
+    "check": "npm test && npm run audit && npm run check:docs"
   }
 }

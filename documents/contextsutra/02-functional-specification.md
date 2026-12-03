@@ -58,7 +58,7 @@ stateDiagram-v2
 - **Offline.** No network access except the optional loopback server.
 - **Bounded.** At most 2,500 files, depth 7, 256 KB per file, 65 sources.
 - **Deterministic.** The same tree gives a byte-identical capsule.
-- **Portable.** Node.js 20 or newer; Windows, macOS and Linux.
+- **Portable.** Node.js 20 or newer; Windows and Linux. macOS is not tested.
 - **Zero dependencies.**
 - **Accessible reports.** HTML uses text plus symbol for status, supports dark mode, keyboard focus and print.
 

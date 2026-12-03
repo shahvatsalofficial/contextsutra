@@ -2,7 +2,14 @@
 
 ## Unreleased
 
+### Removed
+- macOS from CI. It is no longer tested.
+
+### Added
+- Security workflow (gitleaks, dependency review, zero-dependency rule), CodeQL with security-and-quality queries, OpenSSF Scorecard, Quality workflow (coverage gate, syntax check, packed-install test), workflow lint (actionlint, zizmor), Dependabot and CODEOWNERS.
+
 ### Changed
+- All Actions pinned to commit SHAs; least-privilege job permissions; checkouts do not keep credentials.
 - Documentation website rebuilt: light theme by default with a dark toggle, search, phone layout, diagrams, flowcharts, charts and a new real-world scenarios page.
 - HTML reports default to light, with a script-free dark toggle.
 - The site build now fails on any broken local link.
