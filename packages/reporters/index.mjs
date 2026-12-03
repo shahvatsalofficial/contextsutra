@@ -2,7 +2,7 @@ import {mdToHtml} from './markdown.mjs';
 import {page, esc, badge} from './theme.mjs';
 import {decisions, tasks, conflicts, review} from '../core/analyze.mjs';
 
-const cell = s => String(s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+const cell = s => String(s ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 const q = s => '`' + String(s).replace(/`/g, "'") + '`';
 
 // Human-readable capsule report (Markdown). Every quoted repository string is code-formatted: it is data, not instructions.

@@ -9,7 +9,7 @@ import { figure } from '../documents/site/diagrams.mjs';
 import { esc, inline, mdToHtml, sprite, ic } from '../documents/site/markdown.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MD = path.join(ROOT, 'documents/contextsutra'), OUT = path.join(MD, 'html'), ASSETS = path.join(ROOT, 'documents/site');
+const MD = path.join(ROOT, 'documents/contextsutra'), OUT = path.join(MD, 'html');
 const GH = 'https://github.com/shahvatsalofficial/contextsutra';
 export const SITE = 'https://shahvatsalofficial.github.io/contextsutra';
 const NPM = 'https://www.npmjs.com/package/contextsutra';

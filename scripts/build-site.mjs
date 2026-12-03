@@ -18,7 +18,8 @@ rewrite(join(OUT, 'evidence/index.html'), '../html/', '../');
 const broken = [];
 const pages = [...readdirSync(OUT).filter(f => f.endsWith('.html') && f !== '404.html'), 'evidence/index.html'];
 for (const page of pages) {
-  const html = readFileSync(join(OUT, page), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
+  // Inline script data escapes "<" as <, so only real tags can match below.
+  const html = readFileSync(join(OUT, page), 'utf8');
   for (const [, url] of html.matchAll(/<(?:a|link|script)\b[^>]*?(?:href|src)="([^"]+)"/g)) {
     if (/^(?:[a-z]+:|\/)/i.test(url)) continue;
     const [file, hash] = url.split('#');

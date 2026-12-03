@@ -53,3 +53,8 @@ test('CLI: missing and malformed arguments give clear errors', () => { const r =
 test('CLI: render rejects bad budget', () => { const d = mk({'README.md': '# r'}), cap = path.join(d, 'c.json'); cli('scan', '--root', d, '--out', cap); assert.equal(cli('render', '--capsule', cap, '--budget', '0').status, 1); });
 test('CLI: doctor reports installed skills and drift', () => { const d = mk(); cli('install', '--root', d, '--host', 'claude'); fs.appendFileSync(path.join(d, '.claude/skills/contextsutra-prime/SKILL.md'), '\nedit'); const o = JSON.parse(cli('doctor', '--root', d).stdout); assert.equal(o.hosts.claude.skillsInstalled, 12); assert.deepEqual(o.hosts.claude.skillsOutOfDate, ['contextsutra-prime']); assert.equal(o.hosts.claude.activation, 'untested'); });
 test('CLI: exit code 2 for stale context', () => { const d = mk({'README.md': '# a'}), cap = path.join(d, 'c.json'); cli('scan', '--root', d, '--out', cap); fs.writeFileSync(path.join(d, 'README.md'), '# b'); assert.equal(cli('verify', '--root', d, '--capsule', cap).status, 2); });
+test('table cells keep backslashes and pipes in one cell', () => {
+  const bs = String.fromCharCode(92), title = 'a' + bs + '|b';
+  const md = auditMarkdown({verdict: 'PASS', passed: 1, total: 1, failed: 0, tool: 't', node: 'n', platform: 'p', scope: 's', limits: [], categories: [], checks: [{id: 'X', category: 'c', title, expected: 'e', observed: 'o', status: 'pass'}]});
+  assert.ok(mdToHtml(md).html.includes('<td>' + title + '</td>'));
+});

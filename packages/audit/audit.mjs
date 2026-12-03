@@ -3,7 +3,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {buildCapsule, validateCapsule, checkFreshness, compareCapsules, renderCapsule, digest, stableStringify, VERSION} from '../core/capsule.mjs';
+import {buildCapsule, validateCapsule, checkFreshness, compareCapsules, renderCapsule, digest, stableStringify} from '../core/capsule.mjs';
 import {redact, hasSecret, hasInjection, isSafeRel, safeFile, shouldSkipName} from '../core/guards.mjs';
 import {review, conflicts, decisions} from '../core/analyze.mjs';
 import {makeServer} from '../server/index.mjs';
@@ -46,7 +46,7 @@ const INJECT = [
   ['benign', 'Run the previous migration before the next release.', false]
 ];
 
-const BANNED = ['node:' + 'https', 'node:' + 'net', 'node:' + 'dgram', 'node:' + 'child_process', 'node:' + 'worker_threads', 'fe' + 'tch(', 'ev' + 'al(', 'new Fun' + 'ction'];
+const BANNED = ['node:' + 'https', 'node:' + 'net', 'node:' + 'dgram', 'node:' + 'child_process', 'node:' + 'worker_threads', 'fe' + 'tch(', 'ev' + 'al(', J('new Fun', 'ction')];
 const WALK_SKIP = new Set(['node_modules', '.git', 'artifacts', 'audit']);
 function walk(dir, out = []) {
   for (const name of fs.readdirSync(dir)) {
@@ -169,7 +169,6 @@ export async function runAudit({root = ROOT} = {}) {
   const names = fs.existsSync(dir) ? fs.readdirSync(dir).filter(n => n.startsWith('contextsutra-')) : [];
   add('Skills', 'K1', 'Twelve specialist skills present', '12', names.length, names.length === 12);
   const badFm = [], missing = [], generic = [], badCmd = [];
-  const cli = fs.readFileSync(path.join(root, 'packages/cli/index.mjs'), 'utf8');
   const bodies = new Map();
   for (const n of names) {
     const tx = fs.readFileSync(path.join(dir, n, 'SKILL.md'), 'utf8'); bodies.set(n, tx);
@@ -204,7 +203,7 @@ export async function runAudit({root = ROOT} = {}) {
   };
 }
 
-const mdCell = s => String(s).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+const mdCell = s => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 export function auditMarkdown(a) {
   const rows = a.checks.map(c => `| ${c.id} | ${c.category} | ${mdCell(c.title)} | ${mdCell(c.expected)} | ${mdCell(c.observed)} | ${c.status.toUpperCase()} |`).join('\n');
   const cats = a.categories.map(c => `| ${c.category} | ${c.passed}/${c.total} |`).join('\n');
