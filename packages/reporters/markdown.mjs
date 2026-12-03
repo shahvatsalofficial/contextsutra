@@ -1,6 +1,6 @@
 import { esc } from './theme.mjs';
 // Offline Markdown -> HTML (headings, tables, lists, code, quotes). No dependencies; unsafe URL schemes are dropped.
-export const slug = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const unmd = t => t.replace(/[`*_]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
 
 export function inline(s) {
@@ -39,7 +39,7 @@ export function mdToHtml(md) {
       out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`); continue;
     }
     if (/^\|/.test(l) && /^\|[\s:|-]+\|\s*$/.test(lines[i + 1] ?? '')) {
-      const cells = r => r.replace(/^\||\|\s*$/g, '').split(/(?<!\\)\|/).map(c => inline(c.trim().replace(/\\\|/g, '|')));
+      const cells = r => r.replace(/^\||\|\s*$/g, '').split(/(?<!\\)\|/).map(c => inline(c.trim().replace(/\\([\\|])/g, '$1')));
       const head = cells(l); i += 2;
       const rows = [];
       while (i < lines.length && /^\|/.test(lines[i])) rows.push(cells(lines[i++]));

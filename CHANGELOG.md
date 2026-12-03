@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- CodeQL findings: table cells escape backslashes, diagram labels escape quotes, the site link check no longer strips scripts with a pattern, unused code removed.
+
 ### Removed
 - macOS from CI. It is no longer tested.
 
