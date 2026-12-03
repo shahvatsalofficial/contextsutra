@@ -3,6 +3,9 @@
 **Know your code. Keep your context. Build anywhere.**
 
 [![CI](https://github.com/shahvatsalofficial/contextsutra/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/contextsutra/actions/workflows/ci.yml)
+[![security](https://github.com/shahvatsalofficial/contextsutra/actions/workflows/security.yml/badge.svg)](https://github.com/shahvatsalofficial/contextsutra/actions/workflows/security.yml)
+[![codeql](https://github.com/shahvatsalofficial/contextsutra/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/contextsutra/actions/workflows/codeql.yml)
+[![quality](https://github.com/shahvatsalofficial/contextsutra/actions/workflows/quality.yml/badge.svg)](https://github.com/shahvatsalofficial/contextsutra/actions/workflows/quality.yml)
 [![npm](https://img.shields.io/npm/v/contextsutra.svg)](https://www.npmjs.com/package/contextsutra)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)
