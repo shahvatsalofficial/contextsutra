@@ -70,4 +70,4 @@ Loopback only, GET only, `/health` open and `/capsule` behind a bearer token com
 | Safety | Allow-list of document types; deny-list of names; no symlink follow; bounded sizes |
 | Reproducibility | Sorted traversal, canonical JSON, no timestamps inside the digest |
 | Supply chain | Zero dependencies; no install scripts |
-| Portability | `path` handling for Windows separators; CI on three operating systems |
+| Portability | `path` handling for Windows separators; CI on Windows and Linux |

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Removed
+- macOS from CI. It is no longer tested.
+
 ### Added
 - Security workflow (gitleaks, dependency review, zero-dependency rule), CodeQL with security-and-quality queries, OpenSSF Scorecard, Quality workflow (coverage gate, syntax check, packed-install test), workflow lint (actionlint, zizmor), Dependabot and CODEOWNERS.
 

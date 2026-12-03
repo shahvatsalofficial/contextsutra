@@ -34,7 +34,7 @@ ContextSutra is a small command-line tool plus 12 portable agent skills. It runs
 | No dependencies | `package.json` has none; audit check S4 |
 | Secrets are not copied | Evidence page shows a fixture with fake secrets; audit checks P1 to P5 |
 | Tampering is detected | Audit checks D3 and D4; tests |
-| Works on Windows, macOS, Linux | Public CI matrix across Node 20, 22 and 24 |
+| Works on Windows and Linux | Public CI matrix across Node 20, 22 and 24. macOS is not tested |
 
 ## What it is not
 

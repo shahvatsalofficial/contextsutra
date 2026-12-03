@@ -15,7 +15,7 @@
 - [ ] Weighted context selection and token budgeting with reproducible relevance scoring
 - [ ] Source-backed ADR/decision chronology and task freshness
 - [ ] One real IDE-native integration end-to-end, with recorded compatibility evidence
-- [ ] Windows/macOS CI evidence and installer polish
+- [ ] Windows installer polish; macOS testing (not run today)
 
 ## P2: Developer trust platform
 - [ ] Signed/exportable context capsules, provenance chain, integrity trust anchors
