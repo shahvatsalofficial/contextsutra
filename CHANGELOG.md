@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Fixed
+- Security policy links directly to the private vulnerability report form.
 - CodeQL findings: table cells escape backslashes, diagram labels escape quotes, the site link check no longer strips scripts with a pattern, unused code removed.
 
 ### Removed
