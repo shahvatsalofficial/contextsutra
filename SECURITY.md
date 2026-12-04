@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Use GitHub **private vulnerability reporting**: repository → Security → Report a vulnerability. Do not open a public issue and never include real credentials or private files. Expect an acknowledgement within a reasonable time; this is a volunteer project with no service-level agreement.
+Use GitHub **private vulnerability reporting**: open https://github.com/shahvatsalofficial/contextsutra/security/advisories/new (or repository → Security → Report a vulnerability). Do not open a public issue and never include real credentials or private files. Expect an acknowledgement within a reasonable time; this is a volunteer project with no service-level agreement.
 
 ## Supported versions
 
