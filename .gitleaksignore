@@ -1,0 +1,5 @@
+# Made-up keys used to test redaction. One exact line each.
+fbd893fd571ceed7ae4915a3bb06ebcbc09b5d47:tests/v2.test.mjs:generic-api-key:30
+fbd893fd571ceed7ae4915a3bb06ebcbc09b5d47:tests/core.test.mjs:generic-api-key:27
+fbd893fd571ceed7ae4915a3bb06ebcbc09b5d47:tests/core.test.mjs:generic-api-key:68
+fbd893fd571ceed7ae4915a3bb06ebcbc09b5d47:packages/audit/audit.mjs:generic-api-key:31
